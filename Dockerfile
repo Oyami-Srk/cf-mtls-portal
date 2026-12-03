@@ -5,7 +5,7 @@ COPY src ./src
 COPY web ./web
 RUN cargo build --release --locked
 
-FROM debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 RUN mkdir -p /data /config /secrets && chown 10001:10001 /data
 COPY --from=build /app/target/release/cf-mtls-portal /usr/local/bin/cf-mtls-portal
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
